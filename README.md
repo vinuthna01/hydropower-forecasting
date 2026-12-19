@@ -4,7 +4,7 @@ Code and results for the paper *Multi-Plant Monthly Hydropower Generation Foreca
 
 The study forecasts monthly generation one month ahead for 1,492 hydropower plants in 46 U.S. states, using 375,896 plant-month records from 2002 to 2022. Six models are trained and combined by non-negative least squares (NNLS).
 
-![Framework](b/n2.png)
+![Framework](n2.png)
 
 ## Main results
 
@@ -27,25 +27,29 @@ Test period 2021–2022. Training used 2002–2018 and validation 2019–2020.
 - Nominal 90% conformal intervals with scaled width cover 86.9% of test months.
 - The pooled R² mainly reflects differences in plant size. The median R² within single plants is 0.41.
 
-![Accuracy](b/n3.png)
+![Accuracy](n3.png)
 
 ## Data
 
 The study uses [RectifHyd](https://doi.org/10.5281/zenodo.11584567) version 1.3 (Turner, Voisin, Nelson and Bracken). It is not copied here. About 91% of the target values are rectified estimates and not metered generation.
 
-Three files are too large for the repository and are attached to its release. Copy the contents of each into the folder shown:
-
-| File | Folder |
-|---|---|
-| MODELS.zip | `data/m` |
-| PREDICATIONS.zip | `data/p` |
-| RESULTS.zip | `data/r` |
+Three files are too large for the repository and are attached to its [release](https://github.com/vinuthna01/hydropower-forecasting/releases): `MODELS.zip` (trained models), `PREDICATIONS.zip` (model predictions and the prepared dataset) and `RESULTS.zip` (first result files).
 
 ## Setup
 
 ```bash
+git clone https://github.com/vinuthna01/hydropower-forecasting.git
+cd hydropower-forecasting
 pip install -r requirements.txt
 ```
+
+Download the three zip files of the release into this folder, then run this once:
+
+```bash
+python setup_folders.py
+```
+
+It moves the result files to `res` and the figures to `b`, and unpacks the zip files to `data`, where the scripts expect them.
 
 Run every script from the top folder. The random seed is 42.
 
@@ -69,7 +73,7 @@ Run every script from the top folder. The random seed is 42.
 | `13a`, `13b`, `13c` | figures, saved in `b` | Fig. 2 to 8 |
 | `14_cleaning_and_reproduction.py`, `14_dropout_check.py` | cleaning counts and check of the first LSTM | Sections 3.2, 4.6 |
 
-`common.py`, `load.py` and `nn.py` hold shared functions. The folder `res` holds the outputs used in the paper, so the tables can be checked without retraining. Scripts 5 and 6 skip a run whose output file exists; delete the file to train again. Training all networks takes about three hours on two CPU cores.
+`common.py`, `load.py` and `nn.py` hold shared functions. The `.csv`, `.npz` and `.keras` files are the outputs used in the paper, so the tables can be checked without retraining. Scripts 5 and 6 skip a run whose output file exists; delete the file to train again. Training all networks takes about three hours on two CPU cores.
 
 ## Note on `original_training.py`
 
